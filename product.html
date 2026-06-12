@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Collection | TrendWear</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Responsive Premium Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-premium sticky-top">
+        <div class="container">
+            <a class="navbar-brand brand-font fs-3 text-white" href="index.html">TRENDWEAR</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navContainer">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navContainer">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+                    <li class="nav-item active"><a class="nav-link" href="products.html">SHOP</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">LOGIN</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link cart-badge-container" href="cart.html">
+                            <i class="fas fa-shopping-bag fa-lg"></i>
+                            <span class="badge cart-badge">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shop Page Header -->
+    <header class="bg-dark text-white py-5 mb-5 text-center" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1920&q=80') center/cover;">
+        <div class="container py-4">
+            <h1 class="display-4 brand-font mb-2">The Catalog</h1>
+            <p class="lead fw-light text-white-50">Explore our premium curation of contemporary fashion trends.</p>
+        </div>
+    </header>
+
+    <!-- Main Shop Filter & Product Grid Section -->
+    <main class="container py-3">
+        <div class="row">
+            
+            <!-- Filter Sidebar Control Panel -->
+            <div class="col-12 mb-4">
+                <div class="glass-card p-4">
+                    <div class="row g-3 align-items-center">
+                        
+                        <!-- Search Bar Component -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-bold text-uppercase opacity-75">Search Products</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fas fa-search"></i></span>
+                                <input type="text" id="search-input" class="form-control border-start-0 ps-0 rounded-0" placeholder="Type to search fashion...">
+                            </div>
+                        </div>
+                        
+                        <!-- Category Filter Dropdown -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-bold text-uppercase opacity-75">Category Segment</label>
+                            <select id="category-filter" class="form-select rounded-0">
+                                <option value="all">All Product Segments</option>
+                                <option value="men">Men Clothing</option>
+                                <option value="women">Women Wardrobe</option>
+                                <option value="footwear">Footwear Line</option>
+                                <option value="accessories">Premium Accessories</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Sorting Engine Dropdown -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-bold text-uppercase opacity-75">Sort By</label>
+                            <select id="sorting-select" class="form-select rounded-0">
+                                <option value="default">Default Sorting</option>
+                                <option value="low-high">Price: Low to High</option>
+                                <option value="high-low">Price: High to Low</option>
+                                <option value="rated">Highest Customer Rating</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Products Grid -->
+            <div class="col-12">
+                <!-- 
+                  ये नीचे वाली ID (`catalog-grid`) सबसे ज़रूरी है। 
+                  हमारा JavaScript का `initCatalogEngine()` फंक्शन इसी ID को ढूंढकर 
+                  इसके अंदर सारे 8-12 प्रोडक्ट्स को ऑटोमैटिकली रेंडर (डिस्प्ले) करता है।
+                -->
+                <div class="row g-4" id="catalog-grid">
+                    <!-- JavaScript Engine यहाँ ऑटोमैटिक कार्ड्स इन्जेक्ट करेगा -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer Matrix Section -->
+    <footer class="bg-black text-white pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row g-4 border-bottom pb-5 mb-4">
+                <div class="col-md-4">
+                    <h3 class="brand-font mb-3">TRENDWEAR</h3>
+                    <p class="text-white-50 small">Elevating global contemporary urban style trends through responsibly sourced luxury design frameworks daily.</p>
+                </div>
+                <div class="col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled text-white-50 small d-flex flex-column gap-2 mt-3">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="products.html" class="text-white-50 text-decoration-none">Catalog Shop</a></li>
+                        <li><a href="cart.html" class="text-white-50 text-decoration-none">View Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Corporate Contact</h5>
+                    <p class="text-white-50 small mt-3 mb-1"><i class="fas fa-map-marker-alt me-2"></i> 101 Fashion Blvd, NY</p>
+                    <p class="text-white-50 small mb-1"><i class="fas fa-phone me-2"></i> +1 (555) 019-2834</p>
+                </div>
+            </div>
+            <div class="text-center text-white-50 small">&copy; 2026 TrendWear Inc. Prepared for Academic Evaluation.</div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS (with Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Central System JavaScript Engine -->
+    <script src="js/script.js"></script>
+</body>
+</html>

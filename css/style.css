@@ -1,0 +1,288 @@
+/* ==========================================================================
+   TRENDWEAR PREMIUM E-COMMERCE STYLESHEET
+   Color Palette: Primary: #000000 | Accent: #FF6B35 | Background: #F8F9FA
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+    --primary: #000000;
+    --secondary: #FFFFFF;
+    --accent: #FF6B35;
+    --bg-light: #F8F9FA;
+    --text-dark: #212529;
+    --text-muted: #6C757D;
+    --glass: rgba(255, 255, 255, 0.75);
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark Mode Override Variables */
+[data-theme="dark"] {
+    --bg-light: #121212;
+    --text-dark: #F8F9FA;
+    --text-muted: #A0A0A0;
+    --secondary: #1E1E1E;
+    --glass: rgba(30, 30, 30, 0.75);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, .brand-font {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+/* --- Utility Components --- */
+.accent-bg { background-color: var(--accent) !important; }
+.accent-text { color: var(--accent) !important; }
+
+/* --- Glassmorphism Effect --- */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+}
+
+/* --- Premium Navigation --- */
+.navbar-premium {
+    background-color: #000000 !important;
+    padding: 1.2rem 0;
+    transition: var(--transition);
+}
+.navbar-premium .nav-link {
+    color: #DBDBDB !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+.navbar-premium .nav-link:hover, 
+.navbar-premium .nav-item.active .nav-link {
+    color: var(--accent) !important;
+}
+.cart-badge-container {
+    position: relative;
+}
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--accent);
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.45rem;
+    border-radius: 50%;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    margin-bottom: 5rem;
+}
+.hero-title {
+    font-size: 4.5rem;
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* --- Interactive Product Cards --- */
+.product-card {
+    background-color: var(--secondary);
+    border: none;
+    border-radius: 0px;
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+}
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+.product-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    background-color: #f0f0f0;
+    aspect-ratio: 3/4;
+}
+.product-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.06);
+}
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--primary);
+    color: #fff;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    z-index: 2;
+}
+.wishlist-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ffffff;
+    color: #000;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.wishlist-icon:hover {
+    background-color: var(--accent);
+    color: #fff;
+}
+.btn-premium {
+    background-color: var(--primary);
+    color: #ffffff;
+    border: 1px solid var(--primary);
+    border-radius: 0;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+.btn-premium:hover {
+    background-color: transparent;
+    color: var(--primary);
+    border-color: var(--primary);
+}
+[data-theme="dark"] .btn-premium {
+    background-color: #ffffff;
+    color: #000000;
+}
+[data-theme="dark"] .btn-premium:hover {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* --- Category Sections --- */
+.category-card {
+    height: 450px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+.category-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+.category-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 10%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    transition: var(--transition);
+}
+.category-card:hover .category-img {
+    transform: scale(1.05);
+}
+
+/* --- Features Section --- */
+.feature-box {
+    padding: 2.5rem;
+    background: var(--secondary);
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+.feature-box:hover {
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+}
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+}
+
+/* --- Floating Components --- */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--primary);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.back-to-top:hover {
+    background-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.theme-toggle {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background-color: var(--secondary);
+    color: var(--text-dark);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* --- Animations --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem; }
+    .category-card { height: 300px; }
+}
